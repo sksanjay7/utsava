@@ -34,6 +34,7 @@ if(a=='full'||a=='adm'){
   else if(k=='lb'){m.lb=!m.lb;lg('Leaderboard visibility toggled')}
   else if(k=='dq'){const t=await getT(id);if(t){t.dq=!t.dq;await putT(t);lg('Disqualify/restore '+id)}}
   else if(k=='rs'){const t=await getT(id);if(t){Object.assign(t,blank());await putT(t);lg('Reset requested for '+id)}}
+  else if(k=='cleardemo'){for(const t of await allT())if(/^CRX-D/.test(t.id))await R('HDEL','teams',t.id);lg('Demo teams deleted')}
   else if(k=='demo'){const n=(await allT()).length;for(let i=1;i<=8;i++){const id='CRX-D'+String(n+i).padStart(3,'0'),x=Math.floor(Math.random()*13);
    await putT({id,name:'Demo Team '+(n+i),leader:'A',m2:'B',m3:'C',college:'Demo College',dept:'CSE',reg:now,...blank(),start:now-Math.random()*9e5,idx:x,score:x*90,done:x>=12?now:null})}lg('Demo teams added')}
   await putM(m)}
