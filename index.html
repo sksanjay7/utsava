@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>CRYPTIX – UTSAVA’27</title><meta name=theme-color content=#04080f>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04080f;--pn:#08142a;--pn2:#0b1c3a;--ln:#16386b;--cy:#22e6ff;--bl:#3b82ff;--gr:#2bff88;--rd:#ff4566;--am:#ffc14d;--tx:#dbeeff;--mu:#7e96ba;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.6 'JetBrains Mono',ui-monospace,monospace}
+body{min-height:100vh;position:relative;overflow-x:hidden;background:radial-gradient(60% 50% at 15% 0,#0c2a66aa,transparent),radial-gradient(50% 40% at 100% 100%,#00e5ff1c,transparent),var(--bg)}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(#1a4a9a22 1px,transparent 1px),linear-gradient(90deg,#1a4a9a22 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(ellipse at 50% 20%,#000 20%,transparent 75%);animation:gd 12s linear infinite}
+body:after{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;background:repeating-linear-gradient(transparent 0 2px,#0000000d 2px 3px)}
+@keyframes gd{to{background-position:0 44px}}
+main{max-width:900px;margin:0 auto;padding:14px 16px 48px}
+h1,h2,h3,.o{font-family:Orbitron,'Segoe UI',sans-serif;letter-spacing:.07em;margin:.3em 0}
+h2{font-size:1.25rem}h3{font-size:1rem}
+a{color:var(--cy)}
+.glitch{font-size:clamp(2.6rem,13vw,5.4rem);font-weight:800;margin:.1em 0;line-height:1;color:#fff;text-shadow:0 0 28px #22e6ffaa,2px 0 #ff4566aa,-2px 0 #22e6ff;animation:gl 4s infinite steps(1)}
+@keyframes gl{0%,92%,100%{text-shadow:0 0 28px #22e6ffaa,2px 0 #ff456655,-2px 0 #22e6ff88}94%{text-shadow:-4px 0 #ff4566,4px 0 #22e6ff}96%{text-shadow:3px 0 #ff4566,-3px 0 #22e6ff}}
+.tag{display:inline-block;font:600 11px Orbitron,sans-serif;letter-spacing:.2em;color:var(--cy);border:1px solid #22e6ff55;background:#22e6ff12;padding:5px 12px;border-radius:99px}
+.card{position:relative;background:linear-gradient(160deg,var(--pn2),var(--pn));border:1px solid var(--ln);border-radius:14px;padding:22px;margin:16px 0;box-shadow:0 10px 40px #00000066,inset 0 1px #ffffff0d;animation:in .5s ease both}
+.card:before,.card:after{content:"";position:absolute;width:16px;height:16px;border:2px solid var(--cy);opacity:.8}
+.card:before{top:-1px;left:-1px;border-right:0;border-bottom:0;border-radius:14px 0 0 0}
+.card:after{bottom:-1px;right:-1px;border-left:0;border-top:0;border-radius:0 0 14px 0}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.card .card{background:#050d20aa;box-shadow:none}.card .card:before,.card .card:after{display:none}
+button,.btn{background:linear-gradient(135deg,#0b4fb8,#0a86d8);color:#fff;border:1px solid #22e6ff99;border-radius:8px;padding:11px 20px;font:700 13px Orbitron,sans-serif;letter-spacing:.1em;cursor:pointer;box-shadow:0 0 18px #22e6ff33;transition:.18s;margin:3px 0}
+button:hover{transform:translateY(-1px);box-shadow:0 0 28px #22e6ff77}button:active{transform:none}
+button.g{background:#22e6ff0d;color:var(--cy);box-shadow:none}button.g:hover{background:#22e6ff22}
+button.r{border-color:var(--rd);color:var(--rd);background:#ff456614;box-shadow:none}button.s{padding:5px 10px;font-size:10px;border-radius:6px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--cy);outline-offset:2px}
+input,select,textarea{width:100%;background:#040b1b;border:1px solid var(--ln);color:var(--tx);padding:12px 14px;border-radius:8px;font:inherit;margin:5px 0 12px;transition:.15s}
+input:focus{border-color:var(--cy);box-shadow:0 0 0 3px #22e6ff22;outline:0}
+label{color:var(--mu);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 16px}
+.nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;padding:10px 14px;margin-top:6px;border:1px solid var(--ln);border-radius:12px;background:#08142acc;backdrop-filter:blur(8px)}
+.brand{display:flex;align-items:center;gap:9px;font:800 14px Orbitron,sans-serif;letter-spacing:.14em;color:var(--cy)}
+.brand i{width:10px;height:10px;background:var(--cy);border-radius:2px;box-shadow:0 0 12px var(--cy);animation:pu 2s infinite}
+@keyframes pu{50%{opacity:.3}}
+.chip{display:inline-flex;gap:6px;align-items:center;font-size:12px;color:var(--mu)}.chip b{color:var(--tx)}
+.top{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;color:var(--mu);font-size:12px}
+.lvl{font:600 11px Orbitron,sans-serif;letter-spacing:.18em;color:var(--am)}
+.bar{display:flex;gap:5px;margin:14px 0}.bar i{flex:1;height:7px;background:#0d2347;border-radius:3px;transition:.3s}.bar i.on{background:var(--gr);box-shadow:0 0 10px var(--gr)}.bar i.cur{background:var(--cy);box-shadow:0 0 12px var(--cy);animation:pu 1.2s infinite}
+.tm{font:800 1.7rem Orbitron,sans-serif;color:var(--cy);padding:2px 14px;border:1px solid #22e6ff55;border-radius:8px;background:#22e6ff10;text-shadow:0 0 14px #22e6ff88}.tm.low{color:var(--rd);border-color:var(--rd);background:#ff456614;text-shadow:0 0 14px var(--rd);animation:pu 1s infinite}
+.ptitle{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+.pz{font-size:1rem;background:#040b1b;border:1px solid var(--ln);border-left:3px solid var(--cy);border-radius:10px;padding:16px 18px;margin:8px 0 14px}
+.pz code{display:inline-block;background:#0b1c3a;padding:6px 12px;border-radius:6px;color:var(--gr);border:1px solid #2bff8844;font-size:1.1rem;letter-spacing:.1em;margin:4px 0}
+.pz p{margin:.6em 0}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:16px 0}
+.stat{background:#040b1b;border:1px solid var(--ln);border-radius:10px;padding:12px;text-align:center}.stat b{display:block;font:800 1.5rem Orbitron,sans-serif;color:var(--cy)}.stat span{font-size:10px;letter-spacing:.14em;color:var(--mu);text-transform:uppercase}
+.rules{list-style:none;padding:0;margin:14px 0;display:grid;gap:8px}.rules li{background:#040b1b;border:1px solid var(--ln);border-radius:8px;padding:10px 14px 10px 38px;position:relative}.rules li:before{content:"›";position:absolute;left:14px;color:var(--cy);font-weight:800}.rules li.er{border-color:#ff456655;background:#ff45660f}.rules li.er:before{content:"!";color:var(--rd)}
+.hint{border:1px solid #2bff8855;background:#2bff880d;border-radius:10px;padding:12px 14px;margin:10px 0}
+.ch{display:flex;gap:8px;margin-bottom:8px}.ch button{flex:1}
+.hero{text-align:center;margin-top:7vh}
+.feat{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0;text-align:left}.feat div{background:#040b1b;border:1px solid var(--ln);border-radius:10px;padding:12px;font-size:12px;color:var(--mu)}.feat b{display:block;color:var(--cy);font:700 11px Orbitron,sans-serif;letter-spacing:.14em;margin-bottom:4px}
+.ov{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#02050fdd;z-index:99;text-align:center;font-family:Orbitron,sans-serif;pointer-events:none;animation:f 1.1s forwards}
+.ov b{font-size:clamp(1.6rem,7vw,3rem)}.ok b{color:var(--gr);text-shadow:0 0 30px var(--gr)}.no b{color:var(--rd);text-shadow:0 0 30px var(--rd)}.no{animation:f 1.1s forwards,sh .4s}
+@keyframes f{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}@keyframes sh{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{border-bottom:1px solid #16386b88;padding:9px 6px;text-align:left;white-space:nowrap}th{color:var(--cy);font:600 10px Orbitron,sans-serif;letter-spacing:.14em;text-transform:uppercase}tr:hover td{background:#22e6ff08}tr.me td{background:#22e6ff14;color:#fff}.w{overflow-x:auto}
+.medal{font-size:1.1rem}
+.vault{width:150px;height:150px;border-radius:50%;border:8px solid var(--cy);margin:20px auto;position:relative;box-shadow:0 0 40px var(--cy);animation:op 2.5s forwards}
+.vault:after{content:"";position:absolute;inset:34px;border:5px dashed var(--gr);border-radius:50%;animation:sp 2.5s linear}
+@keyframes sp{to{transform:rotate(540deg)}}@keyframes op{to{box-shadow:0 0 80px var(--gr);border-color:var(--gr)}}
+.er{color:var(--rd)}.mu{color:var(--mu)}.gr{color:var(--gr)}
+@media(max-width:560px){.card{padding:16px}.nav{padding:8px 10px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><main id="app"></main>
+<script>
+const $=s=>document.querySelector(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DUR=3600,LV=['SIGNAL INITIATION','LOGIC BREACH','SYSTEM INFILTRATION','FINAL EXTRACTION'];
+let D={teams:{},me:null,nm:'',st:'running',lb:true,pAt:0},AP='',skew=0,first=1;try{const x=JSON.parse(localStorage.getItem('cx27'));if(x&&x.me){D.me=x.me;D.nm=x.nm}}catch(e){}
+let adm=false,view='home',busy=false,sel=null;
+const save=()=>{try{localStorage.setItem('cx27',JSON.stringify({me:D.me,nm:D.nm}))}catch(e){}};
+const NOW=()=>Date.now()+skew;
+async function api(a,x){try{const r=await fetch('/api/x',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({a,id:D.me,nm:D.nm,pw:AP,...x})}),j=await r.json();
+if(j.now)skew=j.now-Date.now();if(j.m)Object.assign(D,j.m);if(j.alog)D.alog=j.alog;
+if(j.teams){const o={};j.teams.forEach(t=>o[t.id]=t);D.teams=o}if(j.me)D.teams[j.me.id]=j.me;return j}catch(e){return{err:'Network error. Please try again.'}}}
+const me=()=>D.teams[D.me];
+const HINT_AT=10;
+const P=[
+{lv:1,hint:'Write the bits under the weights 32, 16, 8, 4, 2, 1, then add up only the weights that sit under a 1.',t:'BINARY DOOR 🚪',in:'num',b:'<b>Mission log:</b> You reach the first security door of the CRYPTIX system. Its controller stores the PIN in binary, but the keypad only accepts normal decimal numbers. A note on the wall shows the stored value:<p><code>101101</code></p>Reading from right to left, the bit positions are worth 1, 2, 4, 8, 16, 32. Add up the positions that hold a 1, then enter the decimal value.'},
+{lv:1,hint:'Make a mini truth table: for inputs 1 and 0, write the output (0 or 1) of each gate separately, then count the 1s. XOR is 1 when the two inputs differ.',t:'GATE KEEPER 🔌',in:'num',b:'<b>Mission log:</b> Behind the door, an alarm controller feeds the inputs <b>A = 1</b> and <b>B = 0</b> into five logic gates at the same time:<br>• AND: 1 only if both inputs are 1<br>• OR: 1 if at least one input is 1<br>• XOR: 1 if the inputs are different<br>• NAND: the opposite of AND<br>• NOR: the opposite of OR<p>The alarm switches off only if you report exactly how many of the five gates output 1. Enter that count.</p>'},
+{lv:1,hint:'Add the two resistors to get the total resistance, then divide the 12 V by that total.',t:'LED CIRCUIT 💡',in:'num',b:'<b>Mission log:</b> A maintenance drone is repairing the power panel. The panel is a single series loop: a 12 V battery, a 4 Ω resistor and a 2 Ω resistor, with no branches.<p>In a series circuit the resistances add up. Then use Ohm’s law (V = I × R) to find the current. Enter the current flowing through the loop, in amperes.</p>'},
+{lv:2,hint:'Y is 24 letters after A, so its code is 65 + 24. For each number, count up from 65 = A to find the letter.',t:'ASCII DECODER 🔤',in:'text',b:'<b>Mission log:</b> The security log stores a secret word as ASCII character codes. In ASCII, capital A is 65, B is 66, C is 67 and so on up to Z = 90. The intercepted codes are:<p><code>66 89 84 69</code></p>Convert each code to its letter and enter the word.'},
+{lv:2,hint:'Work out 2 to the power 6 first, then subtract the two reserved addresses.',t:'SUBNET SNIPER 🌐',in:'num',b:'<b>Mission log:</b> The server room uses a network where 6 bits of every address are reserved for hosts (devices). With n host bits there are 2<sup>n</sup> possible addresses, but two of them can never be given to devices: the first one (the network address) and the last one (the broadcast address).<p>How many usable device addresses does this network provide?</p>'},
+{lv:2,hint:'Write x after each repeat. After repeat 1: 2 × 2 − 1 = 3. Continue the same way for three more repeats.',t:'CODE TRACE 🧪',in:'num',b:'<b>Mission log:</b> A script controls the vault elevator. Work through it one step at a time, updating x after every repeat:<p><code>x = 2<br>repeat 4 times:<br>&nbsp;&nbsp;x = x * 2 − 1<br>print x</code></p>What number does the script print?'},
+{lv:3,hint:'Try A = 0 and then A = 1 in each expression. The correct one is true both times.',t:'TAUTOLOGY TRAP 🧠',in:'choice',ch:'ABC',b:'<b>Mission log:</b> The firewall opens only for a rule that is a tautology, meaning it is TRUE for every possible value of A (whether A is 0 or 1). NOT flips a value, and XOR is true only when its two inputs are different.<p>A: A AND (NOT A)<br>B: A OR (NOT A)<br>C: A XOR A</p>Which expression is always true? Pick A, B or C.'},
+{lv:3,hint:'Multiply the first digit (3) by 16, then add the value of the second digit. Remember A means 10.',t:'HEX HACK 🧮',in:'num',b:'<b>Mission log:</b> A memory dump shows one register holding the hexadecimal value:<p><code>3A</code></p>In hexadecimal, each position is worth 16 times the next one, and the letters stand for A = 10, B = 11, C = 12, D = 13, E = 14, F = 15. Convert the value to decimal and enter it.'},
+{lv:3,hint:'Convert the file size to megabits first (multiply by 8), then divide by the speed in Mbps.',t:'DOWNLOAD DASH ⚡',in:'num',b:'<b>Mission log:</b> Your team must download a 12 MB (megabytes) encrypted file over a connection running at a steady 8 Mbps (megabits per second). Ignore protocol overhead.<p>Careful: file sizes use bytes, network speeds use bits, and 1 byte = 8 bits. How many seconds does the download take?</p>'},
+{lv:4,hint:'Find the smallest k for which 2 to the power k, minus 1, is at least 100. Try k = 6 and then k = 7.',t:'BINARY SEARCH BREACH 🔍',in:'num',b:'<b>Mission log:</b> A sorted database holds 100 records. The search routine checks the middle record, discards the half that cannot contain the target, and repeats on what is left.<p>With k comparisons this method can handle up to 2<sup>k</sup> − 1 records. In the worst case, how many comparisons are needed to find a record or confirm it is not there?</p>'},
+{lv:4,hint:'A byte has 8 bits, the OSI model has 7 layers, a nibble is half a byte, and binary 101 = 4 + 0 + 1.',t:'THE TECH VAULT 🔢',in:'code',b:'<b>Mission log:</b> The vault uses a four-digit code built from computer science facts. Combine the four digits in order:<p>Digit 1: the number of bits in one byte<br>Digit 2: the number of layers in the OSI network model<br>Digit 3: the number of bits in a nibble (half a byte)<br>Digit 4: the decimal value of the binary number <code>101</code></p>Enter the four-digit code.'},
+{lv:4,hint:'Use the Recovered data panel above. Add the letter values of the word, then add the digits of the code, and write the two totals side by side.',t:'THE FINAL EXTRACTION 🏆',in:'code',b:'<b>Mission log:</b> You have reached the vault’s core. The system has recovered two pieces of data from earlier layers.<p><b>CLUE A:</b> Take the word you decoded in Puzzle 4. Convert each letter to its alphabet position (A = 1, B = 2 … Z = 26) and add them up. Example: AB gives 1 + 2 = 3.</p><p><b>CLUE B:</b> Take the code from Puzzle 11 and add its four digits. Example: 1234 gives 10.</p><p><b>FINAL STEP:</b> Write the result of CLUE A first, then the result of CLUE B, side by side (not added). The final code must have exactly four digits. Example: results 12 and 7 would give 127.</p>Enter the final access code.'}];
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+function canon(t,s){s=String(s).trim().replace(/\u2212/g,'-');
+if(t=='num'){const n=Number(s);return s===''||isNaN(n)?null:String(n)}
+if(t=='text'){return s.toLowerCase().replace(/[^a-z]/g,'')||null}
+if(t=='choice'){const c=s.toLowerCase().charAt(0);return c||null}
+if(t=='code'){return s.replace(/\D/g,'')||null}
+if(t=='frac'){const m=s.match(/^(\d+)\s*\/\s*(\d+)$/);if(!m||+m[2]==0)return null;const g=gcd(+m[1],+m[2]);return m[1]/g+'/'+m[2]/g}
+if(t=='dir'){const n=s.match(/\d+(\.\d+)?/);const d=s.toLowerCase().replace(/metres?|meters?/g,'').replace(/north/g,'n').replace(/south/g,'s').replace(/east/g,'e').replace(/west/g,'w').replace(/[^nsew]/g,'');return n&&d?Number(n[0])+d:null}}
+async function H(c){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('cx27|'+c));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,16)}
+const fmt=ms=>{ms=Math.max(0,Math.round(ms/1000));return String(Math.floor(ms/60)).padStart(2,'0')+':'+String(ms%60).padStart(2,'0')};
+const dt=x=>x?new Date(x).toLocaleTimeString():'-';
+function used(t){return t.start?(t.done||(D.st=='paused'?D.pAt:NOW()))-t.start-(t.pm||0):0}
+const left=t=>DUR*1000-used(t);
+const st=t=>t.dq?'Disqualified':t.done?'Completed':t.start?'In Progress':'Not Started';
+function go(v){view=v;render();if(v=='board')poll()}
+function flash(k,a,b){const e=document.createElement('div');e.className='ov '+k;e.innerHTML='<b>'+a+'</b><p>'+b+'</p>';document.body.appendChild(e);setTimeout(()=>e.remove(),1150)}
+function hdr(){const t=me();return '<div class=nav><span class=brand><i></i>CRYPTIX · UTSAVA’27</span><span class=chip>'+(t?'<b>'+esc(t.name)+'</b> '+t.id+' <button class="g s" onclick="go(\'board\')">LEADERBOARD</button><button class="g s" onclick="D.me=null;save();go(\'home\')">LOGOUT</button>':'')+'</span></div>'}
+function render(){const a=$('#app');let h;const t=me();
+if(adm)h=admin();else if(view=='reg')h=reg();else if(view=='login')h=login();else if(view=='board')h=board();else if(t){view=t.done||left(t)<=0&&t.start?'done':t.start?'mission':'brief';h=view=='done'?done():view=='mission'?mission():brief()}else h=home();
+a.innerHTML=h}
+function home(){return `<div class="card hero"><span class=tag>UTSAVA’27 · ROUND 1 · THE DECODE</span><h1 class=glitch>CRYPTIX</h1><h3 class=gr>DECODE. DISCOVER. DOMINATE.</h3><p class=mu>An encrypted system has been breached. Crack every layer to unlock the vault.</p><div class=feat><div><b>12 LAYERS</b>Sequential puzzles, no skipping</div><div><b>60 MIN</b>One shared team clock</div><div><b>3 PLAYERS</b>Squad up and register</div><div><b>LIVE RANK</b>Faster + cleaner wins</div></div><button onclick="go('reg')">REGISTER TEAM</button> <button class=g onclick="go('login')">TEAM LOGIN</button><p><a href="#" class=mu onclick="adminLogin();return false">admin</a></p></div>`}
+function fld(id,l,t){return `<div><label>${l}</label><input id=${id} type=${t||'text'} maxlength=80></div>`}
+function reg(){return `<div class=card><span class=tag>NEW SQUAD</span><h2>REGISTER TEAM</h2><div class=row>${fld('n','Team name')}${fld('l','Team leader name')}${fld('m2','Member 2 name')}${fld('m3','Member 3 name')}${fld('c','College')}${fld('d','Department')}</div><p class=er id=er></p><button onclick="doReg()">CREATE TEAM</button> <button class=g onclick="go('home')">BACK</button></div>`}
+async function doReg(){const v=i=>$('#'+i).value.trim();const f={n:v('n'),l:v('l'),m2:v('m2'),m3:v('m3'),c:v('c'),d:v('d')};const er=m=>{$('#er').textContent=m};
+if(Object.values(f).some(x=>!x))return er('All fields are required.');
+if(new Set([f.l,f.m2,f.m3].map(x=>x.toLowerCase())).size<3)return er('Member names must be different.');
+er('Registering…');const j=await api('reg',{f});if(j.err)return er(j.err);const id=j.me.id;D.me=id;D.nm=j.me.name;save();
+$('#app').innerHTML=`<div class=card style="text-align:center"><h2 class=gr>REGISTRATION COMPLETE</h2><p>Team ID <b class=o style="font-size:1.6rem;color:var(--cy)">${id}</b><br>${esc(f.n)}<br>Status: Registered · Competition: ${D.st.toUpperCase()}</p><p class=mu>Save your Team ID and team name to log in later.</p><button onclick="go('brief')">ENTER LOBBY</button></div>`}
+function login(){return `<div class=card><h2>TEAM LOGIN</h2>${fld('i','Team ID (e.g. CRX-0001)')}${fld('w','Team name')}<p class=er id=er></p><button onclick="doLogin()">LOGIN</button> <button class=g onclick="go('home')">BACK</button></div>`}
+async function doLogin(){const j=await api('login',{id:$('#i').value.trim().toUpperCase(),nm:$('#w').value.trim()});if(j.err)return $('#er').textContent=j.err;D.me=j.me.id;D.nm=j.me.name;save();go('brief')}
+function brief(){const t=me(),ok=D.st=='running'&&!t.dq;return hdr()+`<div class=card><span class=tag>${t.id} · ${st(t).toUpperCase()}</span><h2>MISSION: THE DECODE</h2><p class=mu>“An encrypted system has been breached. Twelve security layers protect the final vault. Every layer contains a challenge. Solve each one to progress. One incorrect assumption could cost your team valuable time.”</p><div class=stats><div class=stat><b>12</b><span>Puzzles</span></div><div class=stat><b>60:00</b><span>Duration</span></div><div class=stat><b>3</b><span>Team size</span></div></div><ul class=rules><li>No skipping puzzles</li><li>Correct answers unlock the next challenge</li><li>Time is recorded automatically</li><li class=er>Tab switching is NOT allowed: 3 violations = automatic disqualification</li></ul>${t.dq?'<p class=er>Your team is disqualified.</p>':ok?'<button onclick="startM()">START MISSION ▶</button>':'<p class=er>Competition is '+D.st+'. Wait for the administrator.</p><button class=g onclick="render()">REFRESH</button>'}</div>`}
+async function startM(){await api('start');go('mission')}
+function mission(){const t=me(),p=P[t.idx],lock=D.st!='running'||t.dq;let bar='';for(let i=0;i<12;i++)bar+=`<i class="${i<t.idx?'on':i==t.idx?'cur':''}"></i>`;
+const rec=t.idx==11?`<p class=mu>Recovered data → Puzzle 5: <b>${esc(t.sol[4]||'?').toUpperCase()}</b> · Puzzle 11: <b>${esc(t.sol[10]||'?')}</b></p>`:'';
+const ch=p.in=='choice'?'<div class=ch>'+(p.ch||'PQRS').split('').map(x=>`<button class=g onclick="$('#ans').value='${x}'">${x}</button>`).join('')+'</div>':'';
+const ph={num:'Enter a number',text:'Enter the word',choice:'Pick one letter',dir:'e.g. 25 NE',frac:'numerator/denominator',code:'Enter the code'}[p.in];
+return hdr()+`<div class=card><div class=top><span class=lvl>LEVEL ${p.lv} · ${LV[p.lv-1]}</span><span>${t.idx+1}/12 · SCORE <b class=gr>${t.score}</b></span></div><div class=bar>${bar}</div><div class=ptitle><h3>PUZZLE ${String(t.idx+1).padStart(2,'0')}: ${p.t}</h3><div class=tm id=tm>${fmt(left(t))}</div></div><div class=pz>${p.b}</div>${rec}<p class=mu>${t.att[t.idx]||0} incorrect attempt(s) on this puzzle</p>${(t.att[t.idx]||0)>=HINT_AT?'<div class=hint><b class=gr>💡 HINT UNLOCKED</b><br>'+p.hint+'</div>':'<p class=mu>🔒 Hint unlocks after '+HINT_AT+' incorrect attempts ('+(HINT_AT-(t.att[t.idx]||0))+' to go)</p>'}${ch}<input id=ans autocomplete=off placeholder="${ph}" onkeydown="if(event.key=='Enter')sub()"><p class=er id=er>${lock?'Submissions are paused.':''}</p><button onclick="sub()">SUBMIT ANSWER ▶</button></div>`}
+async function sub(){const t=me();if(busy||!t)return;busy=true;const j=await api('sub',{raw:$('#ans').value});busy=false;
+if(j.err){$('#er').textContent=j.err;return}
+if(j.ok)flash('ok','ACCESS GRANTED','SECURITY LAYER BREACHED · NEXT PUZZLE UNLOCKED');else flash('no','ACCESS DENIED','INCORRECT SOLUTION · TRY AGAIN');
+setTimeout(render,j.ok?900:50)}
+function rank(){return Object.values(D.teams).sort((a,b)=>b.score-a.score||used(a)-used(b))}
+function done(){const t=me(),r=rank().findIndex(x=>x.id==t.id)+1,all=t.idx>=12;return hdr()+`<div class=card style="text-align:center">${all?'<div class=vault></div><h1 class=gr>VAULT UNLOCKED!</h1><h2>MISSION COMPLETED</h2>':'<h1 class=er>TIME’S UP</h1><p class=mu>Solved '+t.idx+'/12</p>'}<p class=mu>${esc(t.name)} · ${t.id}</p><div class=stats><div class=stat><b>${t.score}</b><span>Score</span></div><div class=stat><b>${fmt(used(t))}</b><span>Total time</span></div><div class=stat><b>${t.idx}/12</b><span>Solved</span></div>${D.lb?'<div class=stat><b>#'+r+'</b><span>Rank</span></div>':''}</div><p class=mu>Completed at ${t.done?new Date(t.done).toLocaleString():'-'}</p><button class=g onclick="go('board')">LEADERBOARD</button></div>`}
+function board(){if(!me()&&!adm)return '<div class=card><h2>LEADERBOARD</h2><p class=er>Login required to view the leaderboard.</p><button onclick="go(\'login\')">TEAM LOGIN</button></div>';const rows=rank().map((t,i)=>`<tr class="${t.id==D.me?'me':''}"><td>${['🥇','🥈','🥉'][i]||i+1}</td><td>${esc(t.name)}</td><td>${esc(t.college)}</td><td>${t.idx}/12</td><td>${t.score}</td><td>${t.start?fmt(used(t)):'-'}</td><td>${st(t)}</td></tr>`).join('');
+return `<div class=card><span class=tag>LIVE STANDINGS</span><h2>LEADERBOARD</h2>${D.lb?`<div class=w><table><tr><th>#</th><th>Team</th><th>College</th><th>Solved</th><th>Score</th><th>Time</th><th>Status</th></tr>${rows}</table></div>`:'<p class=mu>Leaderboard is hidden by the administrator.</p>'}<button class=g onclick="go(me()?'brief':'home')">BACK</button></div>`}
+function adminLogin(){$('#app').innerHTML=`<div class=card><h2>ADMIN LOGIN</h2>${fld('ap','Passcode','password')}<p class=er id=er></p><button onclick="admIn()">ENTER</button> <button class=g onclick="go('home')">BACK</button></div>`}
+async function admIn(){AP=$('#ap').value;const j=await api('full');if(j.err){AP='';return $('#er').textContent='Wrong passcode.'}adm=true;render()}
+function csv(rows){return rows.map(r=>r.map(x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"').join(',')).join('\n')}
+async function exp(k){const T=Object.values(D.teams);let d;
+if(k=='t')d=csv([['Team ID','Team','College','Dept','Members','Registered','Started','Puzzle','Solved','Score','Elapsed','Status']].concat(T.map(t=>[t.id,t.name,t.college,t.dept,[t.leader,t.m2,t.m3].join('; '),new Date(t.reg).toISOString(),t.start?new Date(t.start).toISOString():'',t.idx+1,t.idx,t.score,fmt(used(t)),st(t)])));
+else d=csv([['Team ID','Puzzle','Answer','Result','Timestamp']].concat(T.flatMap(t=>t.log.map(l=>[t.id,l.p,l.a,l.sw?'VIOLATION':l.ok?'CORRECT':'INCORRECT',new Date(l.ts).toISOString()]))));
+try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([d],{type:'text/csv'}));a.download=k=='t'?'cryptix_teams.csv':'cryptix_activity.csv';a.click();return}catch(e){}
+$('#csv').value=d}
+async function act(k,id){if(k=='sel'){sel=id;return render()}if(k=='rs'&&!confirm('Reset '+id+'?'))return;const j=await api('adm',{k,tid:id});if(j.err)return;render()}
+function admin(){const T=Object.values(D.teams),c=f=>T.filter(f).length;let an='';const lg=T.flatMap(t=>t.log.map(l=>({ts:l.ts,id:t.id,n:t.name,p:l.p,a:l.a,ok:l.ok,sw:l.sw}))).sort((a,b)=>b.ts-a.ts).slice(0,200),al=(D.alog||[]).slice().reverse().slice(0,50);
+for(let i=0;i<12;i++){const L=T.flatMap(t=>t.log.filter(l=>l.p==i+1&&!l.sw)),ok=L.filter(l=>l.ok).length;an+=`<tr><td>${i+1}</td><td>${new Set(L.map(l=>1)).size?T.filter(t=>t.log.some(l=>l.p==i+1&&!l.sw)).length:0}</td><td>${ok}</td><td>${L.length-ok}</td><td>${L.length?Math.round(100*ok/L.length):0}%</td></tr>`}
+const rows=T.map(t=>`<tr><td>${t.id}</td><td><a href="#" onclick="act('sel','${t.id}');return false">${esc(t.name)}</a></td><td>${esc(t.college)}</td><td>${t.idx+(t.done?0:1)>12?12:t.idx+1}</td><td>${t.idx}</td><td>${t.score}</td><td>${t.start?fmt(used(t)):'-'}</td><td>${st(t)}</td><td><button class="s g" onclick="act('dq','${t.id}')">${t.dq?'RESTORE':'DQ'}</button> <button class="s r" onclick="act('rs','${t.id}')">RESET</button></td></tr>`).join('');
+const s=sel&&D.teams[sel],tl=s?`<div class=card><h3>${esc(s.name)} timeline</h3><p class=mu>Registered ${new Date(s.reg).toLocaleString()} · Started ${dt(s.start)} · Completed ${dt(s.done)}</p>${s.log.map(l=>`<div class="${l.ok?'gr':'er'}">${dt(l.ts)} · P${l.p} · ${esc(l.a)} · ${l.sw?'VIOLATION':l.ok?'CORRECT':'INCORRECT'}</div>`).join('')||'<span class=mu>No submissions yet.</span>'}</div>`:'';
+return `<div class=top><h2>ADMIN · CONTROL ROOM</h2><button class=g onclick="adm=false;go('home')">EXIT</button></div><div class=card><b>Registered ${T.length}</b> · Active ${c(t=>t.start&&!t.done&&!t.dq)} · Completed ${c(t=>t.done)} · Not started ${c(t=>!t.start&&!t.dq)} · Disqualified ${c(t=>t.dq)}<p>Competition: <b class=gr>${D.st.toUpperCase()}</b></p><button onclick="act('st','running')">START / RESUME</button> <button class=g onclick="act('st','paused')">PAUSE</button> <button class=r onclick="act('st','ended')">END</button> <button class=g onclick="act('lb')">LEADERBOARD: ${D.lb?'VISIBLE':'HIDDEN'}</button> <button class=g onclick="act('demo')">+8 DEMO TEAMS</button> <button class=g onclick="exp('t')">CSV: TEAMS</button> <button class=g onclick="exp('a')">CSV: ACTIVITY</button><textarea id=csv rows=3 style="width:100%;margin-top:8px;background:#050d20;color:var(--tx)" placeholder="CSV appears here if direct download is unavailable"></textarea></div><div class="card w"><h3>TEAMS</h3><table><tr><th>ID</th><th>Team</th><th>College</th><th>Puzzle</th><th>Solved</th><th>Score</th><th>Elapsed</th><th>Status</th><th></th></tr>${rows}</table></div>${tl}<div class="card w"><h3>LIVE ACTIVITY LOG</h3><p class=mu>Every team submission, newest first (answers visible to admin only).</p><table><tr><th>Time</th><th>Team</th><th>Puzzle</th><th>Submitted answer</th><th>Result</th></tr>${lg.map(l=>`<tr><td>${new Date(l.ts).toLocaleString()}</td><td>${l.id} · ${esc(l.n)}</td><td>${l.p}</td><td>${esc(l.a)}</td><td class="${l.ok?'gr':'er'}">${l.sw?'VIOLATION':l.ok?'CORRECT':'INCORRECT'}</td></tr>`).join('')||'<tr><td colspan=5 class=mu>No submissions yet.</td></tr>'}</table></div><div class="card w"><h3>ADMIN ACTION LOG</h3>${al.map(x=>`<div>${new Date(x.ts).toLocaleString()} · ${esc(x.a)}</div>`).join('')||'<span class=mu>No admin actions yet.</span>'}</div><div class="card w"><h3>PUZZLE ANALYTICS</h3><table><tr><th>#</th><th>Teams attempted</th><th>Correct</th><th>Wrong</th><th>Success</th></tr>${an}</table></div>`}
+setInterval(()=>{const t=me(),e=$('#tm');if(e&&t&&!adm){const l=left(t);e.textContent=fmt(l);e.classList.toggle('low',l<300000);if(l<=0&&t.start&&!t.done)render()}},1000);
+const MAXSW=3;
+async function viol(){const t=me();if(adm||!t||!t.start||t.done||t.dq||view!='mission'||D.st!='running'||left(t)<=0)return;const j=await api('viol');if(!j.me)return;
+if(j.me.dq){render();flash('no','DISQUALIFIED','TAB SWITCHING IS NOT ALLOWED');return}
+flash('no','WARNING '+j.me.sw+'/'+MAXSW,'TAB SWITCHING IS NOT ALLOWED')}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)viol()});
+async function poll(){if(busy)return;const was=D.st+D.lb,j=await api(adm?'full':'sync',{lite:!(adm||view=='board')});if(j.err&&!first)return;
+const t=me();if(first||view=='board'||(adm&&!($('#csv')&&$('#csv').value))||(was!=D.st+D.lb&&view!='mission')||(t&&t.dq&&view=='mission')){first=0;render()}}
+setInterval(poll,6000);render();poll();
+</script></body></html>
