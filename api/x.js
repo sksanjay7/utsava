@@ -14,12 +14,11 @@ module.exports=async(q,s)=>{try{
 const b=typeof q.body=='string'?(J(q.body)||{}):(q.body||{}),a=b.a,now=Date.now(),m=await getM();
 const out=o=>s.status(200).json({now,m:{st:m.st,lb:m.lb,pAt:m.pAt},...o});
 const mine=async()=>{const t=await getT(b.id);return t&&String(b.nm||'').toLowerCase()===t.name.toLowerCase()?t:null};
-if(a=='reg'){const f=b.f||{},ks=['n','l','m2','m3','c','d'];
- if(ks.some(k=>!String(f[k]||'').trim()))return out({err:'All fields are required.'});
+if(a=='reg'){const f=b.f||{},ks=['n'];
+ if(ks.some(k=>!String(f[k]||'').trim()))return out({err:'Please enter a team name.'});
  ks.forEach(k=>f[k]=String(f[k]).trim().slice(0,80));
- if(new Set([f.l,f.m2,f.m3].map(x=>x.toLowerCase())).size<3)return out({err:'Member names must be different.'});
  if((await allT()).some(x=>x.name.toLowerCase()==f.n.toLowerCase()))return out({err:'Team name already registered.'});
- const id='CRX-'+String(await R('INCR','cnt')).padStart(4,'0'),t={id,name:f.n,leader:f.l,m2:f.m2,m3:f.m3,college:f.c,dept:f.d,reg:now,...blank()};
+ const id='CRX-'+String(await R('INCR','cnt')).padStart(4,'0'),t={id,name:f.n,leader:'',m2:'',m3:'',college:'',dept:'',reg:now,...blank()};
  await putT(t);return out({me:t})}
 if(a=='login'){const t=await getT(b.id);if(!t||t.name.toLowerCase()!==String(b.nm||'').trim().toLowerCase())return out({err:'Invalid Team ID or team name.'});return out({me:t})}
 if(a=='sync'){const o={},t=b.id&&await mine();if(t)o.me=t;return out(o)}
