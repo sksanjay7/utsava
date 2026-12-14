@@ -8,7 +8,6 @@ const putM=m=>R('SET','meta',JSON.stringify(m));
 const getT=async id=>J(await R('HGET','teams',String(id||'')));
 const putT=t=>R('HSET','teams',t.id,JSON.stringify(t));
 const allT=async()=>{const a=(await R('HGETALL','teams'))||[],o=[];for(let i=1;i<a.length;i+=2)o.push(J(a[i]));return o.filter(Boolean)};
-const pub=t=>({id:t.id,name:t.name,college:t.college,dept:t.dept,idx:t.idx,score:t.score,start:t.start,done:t.done,ls:t.ls,dq:t.dq,pm:t.pm||0,reg:t.reg});
 const blank=()=>({start:null,pm:0,idx:0,score:0,att:{},sol:{},log:[],done:null,sw:0,dq:false});
 const hash=c=>crypto.createHash('sha256').update('cx27|'+c).digest('hex').slice(0,16);
 module.exports=async(q,s)=>{try{
@@ -23,9 +22,10 @@ if(a=='reg'){const f=b.f||{},ks=['n','l','m2','m3','c','d'];
  const id='CRX-'+String(await R('INCR','cnt')).padStart(4,'0'),t={id,name:f.n,leader:f.l,m2:f.m2,m3:f.m3,college:f.c,dept:f.d,reg:now,...blank()};
  await putT(t);return out({me:t})}
 if(a=='login'){const t=await getT(b.id);if(!t||t.name.toLowerCase()!==String(b.nm||'').trim().toLowerCase())return out({err:'Invalid Team ID or team name.'});return out({me:t})}
-if(a=='sync'){const o={},t=b.id&&await mine();if(t)o.me=t;if(!b.lite)o.teams=(await allT()).map(pub);return out(o)}
+if(a=='sync'){const o={},t=b.id&&await mine();if(t)o.me=t;return out(o)}
 if(a=='full'||a=='adm'){
  if(b.pw!==ADMIN)return s.status(401).json({err:'Wrong passcode.'});
+ if(b.purge)for(const t of await allT())if(/^CRX-D/.test(t.id))await R('HDEL','teams',t.id);
  if(a=='adm'){const k=b.k,id=b.tid,lg=x=>{m.alog=(m.alog||[]).concat({ts:now,a:x}).slice(-100)};
   if(k=='st'&&['running','paused','ended'].includes(id)){const was=m.st;m.st=id;if(id=='paused')m.pAt=now;
    if(was=='paused'&&id=='running')for(const t of await allT())if(t.start&&!t.done){t.pm=(t.pm||0)+now-m.pAt;await putT(t)}
@@ -33,9 +33,6 @@ if(a=='full'||a=='adm'){
   else if(k=='lb'){m.lb=!m.lb;lg('Leaderboard visibility toggled')}
   else if(k=='dq'){const t=await getT(id);if(t){t.dq=!t.dq;await putT(t);lg('Disqualify/restore '+id)}}
   else if(k=='rs'){const t=await getT(id);if(t){Object.assign(t,blank());await putT(t);lg('Reset requested for '+id)}}
-  else if(k=='cleardemo'){for(const t of await allT())if(/^CRX-D/.test(t.id))await R('HDEL','teams',t.id);lg('Demo teams deleted')}
-  else if(k=='demo'){const n=(await allT()).length;for(let i=1;i<=8;i++){const id='CRX-D'+String(n+i).padStart(3,'0'),x=Math.floor(Math.random()*13);
-   await putT({id,name:'Demo Team '+(n+i),leader:'A',m2:'B',m3:'C',college:'Demo College',dept:'CSE',reg:now,...blank(),start:now-Math.random()*9e5,idx:x,score:x*90,done:x>=PZ.length?now:null})}lg('Demo teams added')}
   await putM(m)}
  return out({teams:await allT(),alog:m.alog,full:1})}
 const t=await mine();if(!t)return out({err:'Invalid team session. Please log in again.'});
